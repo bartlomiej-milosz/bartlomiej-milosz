@@ -1,6 +1,6 @@
 # Bartłomiej Miłosz
 
-I build REST APIs with Java and Spring Boot and write SQL queries for Oracle Database. I study computer science part-time at PJATK in Warsaw and expect to graduate in June 2028. I’m looking for a software engineering internship or a junior developer role.
+I build REST APIs with Java, Spring Boot and Oracle Database. I study computer science part-time at PJATK in Warsaw and expect to graduate in June 2028. I’m looking for a software engineering internship or a junior developer role.
 
 ## [Event Seat Reservation API](https://github.com/bartlomiej-milosz/event-seat-reservation-api)
 

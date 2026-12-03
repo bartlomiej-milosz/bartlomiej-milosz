@@ -4,7 +4,7 @@ I build REST APIs with Java and Spring Boot and write SQL queries for Oracle Dat
 
 ## [Event Seat Reservation API](https://github.com/bartlomiej-milosz/event-seat-reservation-api)
 
-**Java 25 · Spring Boot · Oracle Database · SQL · Flyway · Docker Compose · Testcontainers**
+**Java 25 · Spring Boot 4 · Spring Data JPA · Hibernate · Oracle Database · SQL · Flyway · Docker Compose · Testcontainers**
 
 I built a REST API for setting up venues and numbered seats, creating events, and checking seat availability. The Oracle schema already enforces seat reservation rules, while booking and cancellation endpoints are planned. The local demo uses six historic boxing bouts.
 

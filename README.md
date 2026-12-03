@@ -6,11 +6,13 @@ As a self-employed residential architect, I work directly with clients to define
 
 ## [Event Seat Reservation API](https://github.com/bartlomiej-milosz/event-seat-reservation-api)
 
-**Java 25 · Spring Boot · Oracle · SQL · Flyway · Docker Compose · Testcontainers**
+**Java 25 · Spring Boot · Oracle Database · SQL · Flyway · Docker Compose · Testcontainers**
 
-I'm building a REST API for setting up venues and numbered seats, creating events, and checking which seats are available. The local demo uses six historic boxing bouts.
+I built a REST API backed by Oracle Database for setting up venues and numbered seats, creating events and checking which seats are available. Booking rules are enforced in the database, while the HTTP API covers setup and availability. The local demo uses six historic boxing bouts.
 
-When an event is created, the API assigns the venue's current seats to that event in the same database transaction. If the venue has no seats, the API returns HTTP 422 and rolls back the event. An integration test sends the HTTP request and checks in Oracle that no event was saved. [See the service](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/main/java/dev/bartlomiejmilosz/reservations/event/EventService.java#L36-L56) · [Read the integration test](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/test/java/dev/bartlomiejmilosz/reservations/CatalogApiIT.java#L64-L76)
+- **No double booking.** A function-based unique index allows only one active claim per event seat. An integration test runs two concurrent inserts and checks that exactly one succeeds. [See the index](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/main/resources/db/migration/V1__create_reservation_schema.sql#L76-L81) · [Read the test](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/test/java/dev/bartlomiejmilosz/reservations/ReservationSchemaIT.java#L36-L72)
+- **Transactional event creation.** The API assigns the venue's current seats to a new event in the same transaction. If the venue has no seats, it returns HTTP 422 and rolls back the event. [See the service](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/main/java/dev/bartlomiejmilosz/reservations/event/EventService.java#L36-L56) · [Read the integration test](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/test/java/dev/bartlomiejmilosz/reservations/CatalogApiIT.java#L64-L76)
+- **Separate database users.** Flyway owns the schema, and the application connects as a runtime user that cannot create database objects. [Read the test](https://github.com/bartlomiej-milosz/event-seat-reservation-api/blob/3df78c74e8a3bd6b329b8ae43be6307f034f40c3/src/test/java/dev/bartlomiejmilosz/reservations/ReservationSchemaIT.java#L19-L34)
 
 ## Availability & contact
 

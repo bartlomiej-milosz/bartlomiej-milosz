@@ -1,6 +1,6 @@
 # Bartłomiej Miłosz
 
-I study computer science part-time at PJATK in Warsaw and build REST APIs with Java and Spring Boot. I'm looking for a software engineering internship or a junior developer role, with a focus on Java backend development. I expect to graduate in June 2028.
+I build REST APIs with Java and Spring Boot and write SQL queries for Oracle Database. I study computer science part-time at PJATK in Warsaw and expect to graduate in June 2028. I’m looking for a software engineering internship or a junior developer role.
 
 As a self-employed residential architect, I work directly with clients to define project scope and document design changes.
 
